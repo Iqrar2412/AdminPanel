@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fantasy Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="brand-cube" aria-hidden="true"></span>
+          <span class="brand-text">Fantasya</span>
+        </div>
+        <nav class="menu">
+          <button class="menu-item active">
+            <i class="ri-dashboard-3-line"></i>
+            <span>Overview</span>
+          </button>
+          <button class="menu-item">
+            <i class="ri-user-3-line"></i>
+            <span>Users</span>
+          </button>
+          <button class="menu-item">
+            <i class="ri-trophy-line"></i>
+            <span>Contests</span>
+          </button>
+          <button class="menu-item">
+            <i class="ri-team-line"></i>
+            <span>Lineups</span>
+          </button>
+          <button class="menu-item">
+            <i class="ri-copper-coin-line"></i>
+            <span>Payouts</span>
+          </button>
+          <button class="menu-item">
+            <i class="ri-bar-chart-2-line"></i>
+            <span>Reports</span>
+          </button>
+          <button class="menu-item">
+            <i class="ri-settings-3-line"></i>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="collapseSidebar" class="ghost">
+            <i class="ri-arrow-left-s-line"></i>
+            <span>Collapse</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div class="left">
+            <button id="openSidebar" class="icon-button">
+              <i class="ri-menu-3-line"></i>
+            </button>
+            <div class="search">
+              <i class="ri-search-2-line"></i>
+              <input type="search" placeholder="Search users, contests, reports..." aria-label="Search" />
+            </div>
+          </div>
+          <div class="right">
+            <button id="themeToggle" class="icon-button" aria-label="Toggle theme">
+              <i class="ri-sun-line" id="themeIcon"></i>
+            </button>
+            <button class="icon-button">
+              <i class="ri-notification-3-line"></i>
+            </button>
+            <div class="avatar">
+              <img src="https://api.dicebear.com/7.x/bottts/svg?seed=admin" alt="Admin Avatar" />
+            </div>
+          </div>
+        </header>
+
+        <section class="stats-grid">
+          <div class="stat-card tilt" tabindex="0">
+            <div class="stat-header">
+              <span class="label">Active Users</span>
+              <i class="ri-user-smile-line"></i>
+            </div>
+            <div class="stat-value">48,921</div>
+            <div class="stat-trend up"><i class="ri-arrow-up-line"></i> 3.2%</div>
+          </div>
+
+          <div class="stat-card tilt" tabindex="0">
+            <div class="stat-header">
+              <span class="label">Live Contests</span>
+              <i class="ri-trophy-line"></i>
+            </div>
+            <div class="stat-value">126</div>
+            <div class="stat-trend stable"><i class="ri-subtract-line"></i> 0.0%</div>
+          </div>
+
+          <div class="stat-card tilt" tabindex="0">
+            <div class="stat-header">
+              <span class="label">Total Entries</span>
+              <i class="ri-team-line"></i>
+            </div>
+            <div class="stat-value">302,411</div>
+            <div class="stat-trend up"><i class="ri-arrow-up-line"></i> 5.8%</div>
+          </div>
+
+          <div class="stat-card tilt" tabindex="0">
+            <div class="stat-header">
+              <span class="label">Revenue</span>
+              <i class="ri-copper-coin-line"></i>
+            </div>
+            <div class="stat-value">$1.42M</div>
+            <div class="stat-trend down"><i class="ri-arrow-down-line"></i> 1.1%</div>
+          </div>
+        </section>
+
+        <section class="visuals-grid">
+          <div class="panel tilt">
+            <div class="panel-header">
+              <h3>Earnings (Last 12 weeks)</h3>
+              <div class="panel-actions">
+                <button class="chip">Weekly</button>
+                <button class="chip ghost">Monthly</button>
+              </div>
+            </div>
+            <canvas id="revenueChart" height="140"></canvas>
+          </div>
+
+          <div class="panel tilt">
+            <div class="panel-header">
+              <h3>User Growth</h3>
+              <div class="panel-actions">
+                <button class="chip">Players</button>
+                <button class="chip ghost">Managers</button>
+              </div>
+            </div>
+            <canvas id="userChart" height="140"></canvas>
+          </div>
+        </section>
+
+        <section class="flex-grid">
+          <div class="panel table-panel tilt">
+            <div class="panel-header">
+              <h3>Recent Contests</h3>
+              <div class="panel-actions">
+                <button class="chip ghost">View all</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Contest</th>
+                    <th>Entries</th>
+                    <th>Prize Pool</th>
+                    <th>Status</th>
+                    <th>Start</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Premier League Showdown</td>
+                    <td>5,320</td>
+                    <td>$53,200</td>
+                    <td><span class="badge success">Live</span></td>
+                    <td>Today, 18:30</td>
+                  </tr>
+                  <tr>
+                    <td>NBA Friday Frenzy</td>
+                    <td>8,912</td>
+                    <td>$89,120</td>
+                    <td><span class="badge warning">Filling</span></td>
+                    <td>Tomorrow, 20:00</td>
+                  </tr>
+                  <tr>
+                    <td>Cricket World Clash</td>
+                    <td>12,040</td>
+                    <td>$120,400</td>
+                    <td><span class="badge muted">Scheduled</span></td>
+                    <td>Sep 21, 14:00</td>
+                  </tr>
+                  <tr>
+                    <td>La Liga Kings</td>
+                    <td>3,002</td>
+                    <td>$30,020</td>
+                    <td><span class="badge error">Closed</span></td>
+                    <td>Sep 10, 17:00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel actions-panel tilt">
+            <div class="panel-header">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="actions">
+              <button class="action-btn">
+                <i class="ri-add-circle-line"></i>
+                <span>Create Contest</span>
+              </button>
+              <button class="action-btn">
+                <i class="ri-user-follow-line"></i>
+                <span>Verify User</span>
+              </button>
+              <button class="action-btn">
+                <i class="ri-copper-diamond-line"></i>
+                <span>Process Payouts</span>
+              </button>
+              <button class="action-btn">
+                <i class="ri-shield-check-line"></i>
+                <span>Fraud Review</span>
+              </button>
+            </div>
+            <div class="panel-header space-top">
+              <h3>Pending Approvals</h3>
+            </div>
+            <ul class="approvals">
+              <li>
+                <div class="who">
+                  <img src="https://api.dicebear.com/7.x/identicon/svg?seed=alpha" alt="User" />
+                  <div>
+                    <div class="name">Alex Morgan</div>
+                    <div class="sub">Withdrawal • $1,250</div>
+                  </div>
+                </div>
+                <div class="row-actions">
+                  <button class="chip success">Approve</button>
+                  <button class="chip error ghost">Reject</button>
+                </div>
+              </li>
+              <li>
+                <div class="who">
+                  <img src="https://api.dicebear.com/7.x/identicon/svg?seed=beta" alt="User" />
+                  <div>
+                    <div class="name">Priya Shah</div>
+                    <div class="sub">KYC • Passport</div>
+                  </div>
+                </div>
+                <div class="row-actions">
+                  <button class="chip success">Approve</button>
+                  <button class="chip error ghost">Reject</button>
+                </div>
+              </li>
+              <li>
+                <div class="who">
+                  <img src="https://api.dicebear.com/7.x/identicon/svg?seed=gamma" alt="User" />
+                  <div>
+                    <div class="name">Diego Ramos</div>
+                    <div class="sub">Contest • Edit</div>
+                  </div>
+                </div>
+                <div class="row-actions">
+                  <button class="chip success">Approve</button>
+                  <button class="chip error ghost">Reject</button>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div>© <span id="year"></span> Fantasya Admin</div>
+          <div class="by">Made with <i class="ri-heart-3-fill"></i> for fantasy sports</div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- App -->
+    <script defer src="assets/js/app.js"></script>
+  </body>
+  </html>
+
+
